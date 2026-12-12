@@ -48,9 +48,9 @@ export default function Header() {
             <a href="https://instagram.com/wevesnap" target="_blank" rel="noreferrer" className="rounded-full border border-white/30 px-4 py-2 text-sm text-white/90">
               Instagram
             </a>
-            <a href="https://open.kakao.com/o/s2cR31ph" target="_blank" rel="noreferrer" className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#1d1815]">
-              오픈채팅 문의
-            </a>
+            <Link href="/inquiry" className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#1d1815]">
+              촬영 가능 날짜 확인
+            </Link>
           </div>
 
           <button
@@ -101,15 +101,13 @@ export default function Header() {
               </a>
             </nav>
 
-            <a
-              href="https://open.kakao.com/o/s2cR31ph"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              href="/inquiry"
               onClick={() => setOpen(false)}
               className="mt-auto mb-4 rounded-full bg-white py-4 text-center text-[15px] font-semibold text-[#1d1815]"
             >
-              오픈채팅 문의
-            </a>
+              촬영 가능 날짜 확인
+            </Link>
           </div>
         </div>
       )}

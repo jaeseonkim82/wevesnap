@@ -75,7 +75,7 @@ const faqItems = [
   {
     question: "Q. 예약은 어떻게 진행되나요?",
     answer:
-      "A. 카톡 문의로 예식일과 장소를 확인하고, 예약 확정 후 전자서명 계약서를 전달드립니다.",
+      "A. 예식일과 예식장을 남겨주시면 촬영 가능 여부와 총액을 알려드려요. 계약금 10만원 입금 후 날짜가 확정되고, 전자서명 계약서를 보내드립니다.",
   },
   {
     question: "Q. 결과물은 언제 받을 수 있나요?",
@@ -155,14 +155,19 @@ export default function HomePage() {
                 단순히 예쁜 사진을 넘어, 안심하고 맡길 수 있는 촬영 경험을 함께 만듭니다.
               </p>
 
+              <p className="mt-5 break-keep text-[14px] leading-7 text-white/75 sm:text-base">
+                본식스냅 55만원 · 본식스냅+영상 95만원.{" "}
+                <a href="/pricing" className="underline underline-offset-4">
+                  추가 비용까지 전부 보기
+                </a>
+              </p>
+
               <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:items-start">
                 <a
-                  href="https://open.kakao.com/o/s2cR31ph"
-                  target="_blank"
-                  rel="noreferrer"
+                  href="/inquiry"
                   className="inline-flex w-full max-w-[280px] items-center justify-center rounded-full bg-white px-6 py-3.5 text-[14px] font-semibold text-[#1d1815] sm:w-auto"
                 >
-                  카카오톡으로 문의하기
+                  촬영 가능 날짜 확인
                 </a>
                 <a
                   href="#portfolio"
@@ -175,7 +180,7 @@ export default function HomePage() {
 
             <div className="order-1 relative z-10 lg:order-2">
               <div className="relative mx-auto aspect-[4/5] w-full max-w-[360px] overflow-hidden rounded-[1.5rem] border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.25)] sm:max-w-[520px] sm:rounded-[2rem]">
-                <img src="/images/hero_1.png" alt="위브스냅 메인 이미지" className="h-full w-full object-cover" />
+                <img src="/images/hero-main.jpg" alt="위브스냅 메인 이미지" className="h-full w-full object-cover" />
               </div>
             </div>
           </div>
@@ -325,9 +330,7 @@ export default function HomePage() {
                 </h3>
               </div>
               <a
-                href="https://open.kakao.com/o/s2cR31ph"
-                target="_blank"
-                rel="noreferrer"
+                href="/inquiry"
                 className="mt-10 rounded-full bg-white py-4 text-center text-[14px] font-semibold text-[#1d1815]"
               >
                 문의하기
@@ -371,8 +374,8 @@ export default function HomePage() {
           </p>
 
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-            <a href="https://open.kakao.com/o/s2cR31ph" target="_blank" rel="noreferrer" className="inline-flex w-full items-center justify-center rounded-full bg-white px-7 py-3.5 text-[14px] font-semibold text-[#1d1815] sm:w-auto">
-              오픈채팅 문의
+            <a href="/inquiry" className="inline-flex w-full items-center justify-center rounded-full bg-white px-7 py-3.5 text-[14px] font-semibold text-[#1d1815] sm:w-auto">
+              촬영 가능 날짜 확인
             </a>
             <a href="/portfolio" className="inline-flex w-full items-center justify-center rounded-full border border-white/30 px-7 py-3.5 text-[14px] font-semibold text-white sm:w-auto">
               포트폴리오 더보기
