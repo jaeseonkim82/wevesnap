@@ -1,4 +1,4 @@
-export const SITE_URL = "https://wevesnap.com";
+export const SITE_URL = "https://www.wevesnap.com";
 export const KAKAO_URL = "https://open.kakao.com/o/s2cR31ph";
 export const INSTAGRAM_URL = "https://instagram.com/wevesnap";
 export const BLOG_URL = "https://blog.naver.com/weve_snap";
