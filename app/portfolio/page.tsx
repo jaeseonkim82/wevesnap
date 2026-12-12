@@ -114,9 +114,7 @@ export default function PortfolioPage() {
           </div>
 
           <a
-            href="https://open.kakao.com/o/s2cR31ph"
-            target="_blank"
-            rel="noreferrer"
+            href="/inquiry"
             className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-[#1d1815] px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 sm:mt-0 sm:w-fit"
           >
             내 예식장 촬영 문의
@@ -211,12 +209,10 @@ export default function PortfolioPage() {
 
           <div className="mt-8 flex flex-col items-center gap-3 sm:mt-10 sm:flex-row sm:justify-center sm:gap-4">
             <a
-              href="https://open.kakao.com/o/s2cR31ph"
-              target="_blank"
-              rel="noreferrer"
+              href="/inquiry"
               className="inline-flex w-full max-w-[280px] items-center justify-center rounded-full bg-white px-7 py-4 text-sm font-semibold text-[#1d1815] transition duration-300 hover:-translate-y-0.5 hover:bg-[#f3ede4] sm:w-auto sm:max-w-none"
             >
-              카카오톡으로 문의하기
+              촬영 가능 날짜 확인
             </a>
 
             <a

@@ -22,23 +22,8 @@ function sortByPublicIdAsc(a: PortfolioItem, b: PortfolioItem) {
   });
 }
 
-function createKakaoLink(hallName: string) {
-  const message = `안녕하세요, 위브스냅입니다 :)
-
-${hallName} 촬영 가능 여부 문의드립니다.
-
-1. 예식 날짜:
-2. 예식 시간:
-3. 예식장 / 홀 이름: ${hallName}
-4. 원하시는 상품:
-5. 성함:
-6. 연락처:
-7. 문의 내용:
-`;
-
-  return `https://open.kakao.com/o/s2cR31ph?text=${encodeURIComponent(
-    message
-  )}`;
+function createInquiryLink(hallName: string) {
+  return `/inquiry?hall=${encodeURIComponent(hallName)}`;
 }
 
 export default function PortfolioHallPage() {
@@ -47,7 +32,7 @@ export default function PortfolioHallPage() {
 
   const hallParam = Array.isArray(params.hall) ? params.hall[0] : params.hall;
   const hallName = decodeURIComponent(hallParam || "");
-  const kakaoLink = createKakaoLink(hallName);
+  const kakaoLink = createInquiryLink(hallName);
 
   const [items, setItems] = useState<PortfolioItem[]>([]);
   const [nextCursor, setNextCursor] = useState<string | null>(null);
@@ -266,8 +251,6 @@ export default function PortfolioHallPage() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
               href={kakaoLink}
-              target="_blank"
-              rel="noreferrer"
               className="inline-flex w-full max-w-[280px] items-center justify-center rounded-full bg-white px-7 py-4 text-sm font-semibold text-[#1d1815] transition hover:-translate-y-0.5 hover:bg-[#f3ede4] sm:w-auto"
             >
               이 웨딩홀 촬영 가능 여부 확인하기
@@ -329,8 +312,6 @@ export default function PortfolioHallPage() {
 
               <a
                 href={kakaoLink}
-                target="_blank"
-                rel="noreferrer"
                 className="hidden rounded-full bg-[#1d1815] px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 sm:inline-flex"
               >
                 이 웨딩홀 촬영 문의
@@ -402,8 +383,6 @@ export default function PortfolioHallPage() {
 
           <a
             href={kakaoLink}
-            target="_blank"
-            rel="noreferrer"
             className="flex-1 rounded-full px-4 py-3 text-center text-sm font-semibold text-white"
           >
             상담 문의
@@ -503,8 +482,6 @@ export default function PortfolioHallPage() {
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:mt-10">
                   <a
                     href={kakaoLink}
-                    target="_blank"
-                    rel="noreferrer"
                     className="inline-flex items-center justify-center rounded-full bg-[#1d1815] px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5"
                   >
                     이 분위기로 촬영 문의하기

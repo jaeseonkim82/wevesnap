@@ -1,4 +1,17 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import Header from "@/components/common/Header";
+import { ADD_ONS, PACKAGES, TERMS, VIDEO_CHAPTERS } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "본식스냅 가격 · 촬영비용",
+  description:
+    "위브스냅 본식스냅 55만원, 본식스냅+영상 95만원. 원본 전체·보정 40장, 4K 2캠 영상, 서브스냅·앨범 비용과 출장비·계약금까지 한 페이지에 정리했어요.",
+  alternates: { canonical: "/pricing" },
+};
+
+const card =
+  "rounded-[1.5rem] border border-[#e3d8cc] bg-white p-5 shadow-[0_18px_40px_rgba(0,0,0,0.04)] sm:rounded-[2rem] sm:p-8";
 
 export default function PricingPage() {
   return (
@@ -7,214 +20,103 @@ export default function PricingPage() {
 
       <section className="bg-[#1d1815] px-5 pb-14 pt-32 text-white sm:px-10 sm:pb-16 lg:px-16">
         <div className="mx-auto max-w-7xl">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-white/55 sm:text-sm sm:tracking-[0.32em]">
-            Pricing
-          </p>
-
+          <p className="text-[11px] uppercase tracking-[0.28em] text-white/55 sm:text-sm sm:tracking-[0.32em]">Pricing</p>
           <h1 className="mt-5 break-keep text-[34px] font-semibold leading-tight tracking-[-0.05em] sm:text-5xl">
             위브스냅 촬영비용 안내
           </h1>
-
           <p className="mt-5 max-w-2xl break-keep text-[14px] leading-7 text-white/72 sm:mt-6 sm:text-base sm:leading-8">
-            예식의 흐름과 분위기를 자연스럽고 안정감 있게 담아드리기 위한
-            본식스냅 기준 구성입니다. 필요한 구성은 더하고, 부담은 줄일 수
-            있도록 명확하게 안내해드립니다.
+            세 가지 구성 중에 고르시고, 필요한 것만 더하세요. 상담 때 안내드리는 가격도 이 페이지와 같아요.
           </p>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-10 sm:px-10 sm:py-14 lg:px-16">
-        <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
-          <div className="rounded-[1.5rem] border border-[#e3d8cc] bg-white p-5 shadow-[0_18px_40px_rgba(0,0,0,0.04)] sm:rounded-[2rem] sm:p-10">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#9b846d] sm:text-sm sm:tracking-[0.24em]">
-              Main Package
-            </p>
-
-            <div className="mt-5 flex flex-col gap-5 border-b border-[#eee5db] pb-7 md:flex-row md:items-end md:justify-between md:pb-8">
-              <div className="max-w-2xl">
-                <h2 className="text-[28px] font-semibold tracking-[-0.04em] text-[#1d1815] sm:text-4xl">
-                  본식스냅
-                </h2>
-
-                <p className="mt-4 break-keep text-[14px] leading-7 text-[#6b625b] sm:text-base sm:leading-8">
-                  신부대기실부터 본식, 원판촬영까지 예식의 핵심 흐름을
-                  안정적으로 담아드리는 기본 구성입니다.
-                </p>
-              </div>
-
-              <div className="shrink-0 rounded-[1.25rem] bg-[#f8f4ee] px-5 py-4 text-left sm:rounded-[1.6rem] sm:px-6 sm:py-5 md:min-w-[200px] md:text-right">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[#9b846d] sm:text-xs">
-                  Price
-                </p>
-
-                <p className="mt-2 whitespace-nowrap text-[#1d1815] sm:mt-3">
-                  <span className="text-[40px] font-semibold leading-none sm:text-5xl">
-                    55
-                  </span>
-                  <span className="ml-1 text-[20px] font-semibold sm:text-2xl">
-                    만원
-                  </span>
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-10">
-              <div>
-                <h3 className="text-[18px] font-semibold text-[#211c18] sm:text-xl">
-                  촬영 범위
-                </h3>
-
-                <div className="mt-4 space-y-3 text-[14px] leading-7 text-[#5f554d] sm:mt-5 sm:space-y-4 sm:text-base sm:leading-8">
-                  <p>• 신부대기실</p>
-                  <p>• 본식스냅</p>
-                  <p>• 원판촬영</p>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="text-[18px] font-semibold text-[#211c18] sm:text-xl">
-                  기본 제공
-                </h3>
-
-                <div className="mt-4 space-y-3 text-[14px] leading-7 text-[#5f554d] sm:mt-5 sm:space-y-4 sm:text-base sm:leading-8">
-                  <p>• 원본파일 제공</p>
-                  <p>• 수정파일 40장</p>
-                  <p>• 전자서명 계약/현금영수증</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-8 rounded-[1.25rem] bg-[#f8f4ee] p-5 sm:mt-10 sm:rounded-[1.6rem] sm:p-7">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#9b846d] sm:text-sm">
-                Notice
+        <div className="grid gap-5 lg:grid-cols-3">
+          {PACKAGES.map((pkg) => (
+            <div key={pkg.id} className={card}>
+              <h2 className="text-[22px] font-semibold tracking-[-0.03em] sm:text-2xl">{pkg.name}</h2>
+              <p className="mt-4 whitespace-nowrap">
+                <span className="text-[40px] font-semibold leading-none sm:text-5xl">{pkg.price}</span>
+                <span className="ml-1 text-[20px] font-semibold sm:text-2xl">만원</span>
               </p>
-
-              <p className="mt-3 break-keep text-[13px] leading-7 text-[#6b625b] sm:mt-4 sm:text-base sm:leading-8">
-                예식 시간, 장소, 이동 거리, 추가 요청 범위에 따라 일부 구성이
-                조정될 수 있습니다. 정확한 일정과 예식 정보를 알려주시면 보다
-                자세하게 안내해드리겠습니다.
-              </p>
+              <ul className="mt-6 space-y-2 text-[14px] leading-7 text-[#5f554d] sm:text-base">
+                {pkg.items.map((item) => (
+                  <li key={item}>• {item}</li>
+                ))}
+              </ul>
             </div>
+          ))}
+        </div>
+
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          <div className={card}>
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#9b846d] sm:text-sm">Video</p>
+            <h2 className="mt-3 text-[22px] font-semibold sm:text-2xl">영상 구성 · 4K 2캠 기본</h2>
+            <p className="mt-3 break-keep text-[14px] leading-7 text-[#6b625b]">챕터별로 나눠서 전달해 드려요.</p>
+            <table className="mt-5 w-full text-[14px] sm:text-base">
+              <tbody>
+                {VIDEO_CHAPTERS.map(([name, length], i) => (
+                  <tr key={name} className="border-b border-[#eee5db] last:border-0">
+                    <td className="py-3">
+                      {i + 1}. {name}
+                    </td>
+                    <td className="py-3 text-right text-[#6b625b]">{length}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
 
-          <div className="space-y-6 sm:space-y-8">
-            <div className="rounded-[1.5rem] border border-[#e3d8cc] bg-white p-5 shadow-[0_18px_40px_rgba(0,0,0,0.04)] sm:rounded-[2rem] sm:p-8">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[#9b846d] sm:text-sm sm:tracking-[0.24em]">
-                Add On
-              </p>
-
-              <h2 className="mt-3 text-[22px] font-semibold text-[#1d1815] sm:mt-4 sm:text-2xl">
-                추가 구성
-              </h2>
-
-              <div className="mt-5 space-y-4 sm:mt-6">
-                <div className="rounded-[1.25rem] border border-[#eee3d7] bg-[#fffdfb] p-5 sm:rounded-[1.5rem] sm:p-6">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="min-w-0">
-                      <p className="text-[18px] font-semibold text-[#211c18] sm:text-xl">
-                        서브스냅 추가
-                      </p>
-
-                      <p className="mt-3 break-keep text-[13px] leading-7 text-[#6b625b] sm:text-base sm:leading-8">
-                        더 다양한 시선과 장면을 함께 담고 싶으실 때 추천드리는
-                        구성입니다.
-                      </p>
-
-                      <p className="mt-3 whitespace-nowrap text-[13px] leading-7 text-[#6b625b] sm:text-base">
-                        수정파일 +20장
-                      </p>
-                    </div>
-
-                    <p className="shrink-0 whitespace-nowrap text-[#1d1815]">
-                      <span className="text-[28px] font-semibold leading-none sm:text-3xl">
-                        +35
-                      </span>
-                      <span className="ml-1 text-base font-semibold sm:text-lg">
-                        만원
-                      </span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="rounded-[1.5rem] border border-[#e3d8cc] bg-white p-5 shadow-[0_18px_40px_rgba(0,0,0,0.04)] sm:rounded-[2rem] sm:p-8">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[#9b846d] sm:text-sm sm:tracking-[0.24em]">
-                Album
-              </p>
-
-              <h2 className="mt-3 text-[22px] font-semibold text-[#1d1815] sm:mt-4 sm:text-2xl">
-                앨범 옵션
-              </h2>
-
-              <div className="mt-5 space-y-4 sm:mt-6">
-                {[
-                  ["13×10인치 · 50페이지", "1권 기준", "15"],
-                  ["13×10인치 · 20페이지", "1권 기준", "6"],
-                ].map(([title, desc, price]) => (
-                  <div
-                    key={title}
-                    className="rounded-[1.25rem] border border-[#eee3d7] bg-[#fffdfb] p-5 sm:rounded-[1.5rem] sm:p-6"
-                  >
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="min-w-0">
-                        <p className="text-[18px] font-semibold text-[#211c18] sm:text-xl">
-                          {title}
-                        </p>
-
-                        <p className="mt-3 whitespace-nowrap text-[13px] leading-7 text-[#6b625b] sm:text-base">
-                          {desc}
-                        </p>
-                      </div>
-
-                      <p className="shrink-0 whitespace-nowrap text-[#1d1815]">
-                        <span className="text-[28px] font-semibold leading-none sm:text-3xl">
-                          {price}
-                        </span>
-                        <span className="ml-1 text-base font-semibold sm:text-lg">
-                          만원
-                        </span>
-                      </p>
-                    </div>
-                  </div>
+          <div className={card}>
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#9b846d] sm:text-sm">Add On</p>
+            <h2 className="mt-3 text-[22px] font-semibold sm:text-2xl">따로 고르는 것</h2>
+            <table className="mt-5 w-full text-[14px] sm:text-base">
+              <tbody>
+                {ADD_ONS.map(([name, desc, price]) => (
+                  <tr key={name} className="border-b border-[#eee5db] last:border-0">
+                    <td className="py-3">
+                      {name}
+                      <span className="block text-[13px] text-[#9b846d]">{desc}</span>
+                    </td>
+                    <td className="whitespace-nowrap py-3 text-right font-semibold">{price}</td>
+                  </tr>
                 ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className={`${card} mt-6`}>
+          <p className="text-[11px] uppercase tracking-[0.22em] text-[#9b846d] sm:text-sm">Notice</p>
+          <h2 className="mt-3 text-[22px] font-semibold sm:text-2xl">계약 전에 알아두실 것</h2>
+          <dl className="mt-5 grid gap-x-8 sm:grid-cols-2">
+            {TERMS.map(([term, value]) => (
+              <div key={term} className="flex justify-between gap-4 border-b border-[#eee5db] py-3 text-[14px] sm:text-base">
+                <dt className="text-[#6b625b]">{term}</dt>
+                <dd className="text-right font-medium">{value}</dd>
               </div>
-            </div>
+            ))}
+          </dl>
+          <p className="mt-5 break-keep text-[13px] leading-7 text-[#6b625b] sm:text-base">
+            위에 적힌 것 말고 추가 비용은 없어요. 촬영 지역 밖 예식은 출장비를 상담 때 먼저 알려드리고, 예식장을 알려주시면 총액을 바로 계산해 드려요.
+          </p>
+        </div>
 
-            <div className="rounded-[1.5rem] bg-[#1d1815] p-5 text-white shadow-[0_18px_40px_rgba(0,0,0,0.12)] sm:rounded-[2rem] sm:p-8">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-white/55 sm:text-sm sm:tracking-[0.24em]">
-                Consultation
-              </p>
-
-              <h2 className="mt-3 break-keep text-[22px] font-semibold leading-tight sm:mt-4 sm:text-2xl">
-                예식 일정과 분위기에 맞춰
-                <br />
-                가장 안정적인 구성을 안내해드립니다
-              </h2>
-
-              <p className="mt-4 break-keep text-[13px] leading-7 text-white/72 sm:text-base sm:leading-8">
-                촬영 가능 여부와 원하시는 분위기를 남겨주시면, 위브스냅이 예식
-                흐름에 맞는 구성으로 자세히 상담해드리겠습니다.
-              </p>
-
-              <div className="mt-7 flex flex-col gap-3 sm:mt-8">
-                <a
-                  href="https://open.kakao.com/o/s2cR31ph/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3.5 text-[14px] font-semibold text-[#1d1815] transition duration-300 hover:-translate-y-0.5 hover:bg-[#f3ede4] sm:py-4"
-                >
-                  카카오톡으로 문의하기
-                </a>
-
-                <a
-                  href="/portfolio"
-                  className="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3.5 text-[14px] font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-white/10 sm:py-4"
-                >
-                  포트폴리오 먼저 보기
-                </a>
-              </div>
-            </div>
+        <div className="mt-6 rounded-[1.5rem] bg-[#1d1815] p-6 text-white sm:rounded-[2rem] sm:p-10">
+          <h2 className="break-keep text-[22px] font-semibold leading-tight sm:text-3xl">내 예식일, 촬영 가능한지 먼저 확인해 보세요</h2>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/inquiry"
+              className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-[14px] font-semibold text-[#1d1815] sm:py-4"
+            >
+              촬영 가능 날짜 확인
+            </Link>
+            <Link
+              href="/portfolio"
+              className="inline-flex items-center justify-center rounded-full border border-white/20 px-7 py-3.5 text-[14px] font-semibold text-white sm:py-4"
+            >
+              포트폴리오 먼저 보기
+            </Link>
           </div>
         </div>
       </section>
