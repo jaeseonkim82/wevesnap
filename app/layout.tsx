@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Noto_Sans_KR, Noto_Serif_KR } from "next/font/google";
+import { Noto_Sans_KR } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 
-const sansKr = Noto_Sans_KR({ subsets: ["latin"], weight: ["400", "500", "700"] });
-const serifKr = Noto_Serif_KR({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-serif-kr" });
+// 글꼴은 Noto Sans KR 하나로 통일 (제목·본문 모두)
+const sansKr = Noto_Sans_KR({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -32,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className={`${sansKr.className} ${serifKr.variable} scroll-smooth`}>
+    <html lang="ko" className={`${sansKr.className} scroll-smooth`}>
       <body className="bg-ink text-paper antialiased">
         {children}
       </body>

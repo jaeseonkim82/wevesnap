@@ -7,13 +7,13 @@ import { ADD_ONS, CANCEL_POLICY, PACKAGES, TERMS, VIDEO_CHAPTERS } from "@/lib/s
 export const metadata: Metadata = {
   title: "본식스냅 가격 · 촬영비용",
   description:
-    "위브스냅 본식스냅 55만원, 본식스냅+영상 95만원. 원본 전체·보정 40장, 4K 2캠 영상, 서브스냅·앨범 비용과 출장비·계약금·잔금·취소 규정까지 한 페이지에 정리했어요.",
+    "위브스냅 본식스냅 55만원, 본식스냅+영상 95만원. 원본 약 800장·보정 40장, 4K 2캠 영상, 서브스냅·앨범 비용과 출장비·계약금·잔금·취소 규정까지 한 페이지에 정리했어요.",
   alternates: { canonical: "/pricing" },
 };
 
 // 챕터 길이 막대 (가장 긴 본식 20분 기준)
 const chapterWidth = [15, 75, 100, 75];
-const h2 = "font-serif text-[22px] font-semibold lg:text-[28px]";
+const h2 = "text-[22px] font-semibold lg:text-[28px]";
 const row = "flex justify-between gap-4 border-b border-line py-3.5 text-[14px] lg:text-[15px]";
 
 export default function PricingPage() {
@@ -21,7 +21,7 @@ export default function PricingPage() {
     <main className="min-h-screen">
       <Header />
       <section className="mx-auto max-w-6xl px-5 pt-6 lg:px-10 lg:pt-12">
-        <h1 className="font-serif text-[34px] font-semibold leading-tight lg:text-[44px]">
+        <h1 className="text-[34px] font-semibold leading-tight lg:text-[44px]">
           가격은
           <br className="lg:hidden" /> 이게 전부예요
         </h1>
@@ -35,7 +35,7 @@ export default function PricingPage() {
           {PACKAGES.map((p, i) => (
             <div key={p.id} className={`flex flex-col gap-2 border-line py-5 ${i ? "border-t lg:border-t-0" : ""} ${i === 1 ? "-mx-3 rounded-[3px] bg-[#2a241e] px-3 lg:mx-0 lg:px-6" : "lg:px-6"}`}>
               <span className={`text-[15px] font-medium ${i === 1 ? "text-gold" : ""}`}>{p.name}</span>
-              <b className="font-serif text-[44px] font-semibold leading-none">
+              <b className="text-[44px] font-semibold leading-none">
                 {p.price}
                 <small className="ml-0.5 text-[18px]">만원</small>
               </b>
