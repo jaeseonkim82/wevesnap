@@ -111,3 +111,11 @@ export const ALBUMS = [
 ] as const;
 
 export const SUB_SNAP_PRICE = 35;
+
+// 홈 맨 위 슬라이드 사진 (public/images/home). 순서대로 5초마다 바뀌어요. 첫 장이 처음 보이는 사진.
+export const HERO_SLIDES = [
+  { src: "/images/home/hero.jpg", alt: "위브스냅이 촬영한 KT컨벤션 본식 신랑 신부", hall: "KT컨벤션" },
+  { src: "/images/home/hero-2.jpg", alt: "위브스냅이 촬영한 라마다 신도림 본식 신랑 신부", hall: "라마다 신도림", position: "50% 25%" },
+  { src: "/images/home/hero-3.jpg", alt: "위브스냅이 촬영한 감신대 본식 신부", hall: "감신대", position: "40% 40%" },
+  { src: "/images/home/hero-4.jpg", alt: "위브스냅이 촬영한 KT컨벤션 본식 신랑 신부", hall: "KT컨벤션", position: "50% 40%" },
+] as const;

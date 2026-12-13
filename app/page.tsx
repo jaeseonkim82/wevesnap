@@ -1,8 +1,9 @@
 import Link from "next/link";
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
-import { BLOG_URL, PACKAGES, PHOTO_DAYS } from "@/lib/site";
+import { BLOG_URL, HERO_SLIDES, PACKAGES, PHOTO_DAYS } from "@/lib/site";
 import { getHalls, sized } from "@/lib/portfolio";
+import HeroSlider from "@/components/home/HeroSlider";
 
 export const revalidate = 600;
 
@@ -42,14 +43,7 @@ export default async function HomePage() {
       <Header overlay />
 
       <section className="mx-auto grid max-w-6xl lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-14 lg:px-10 lg:pt-24">
-        <div className="relative lg:order-2">
-          <img
-            src="/images/home/hero.jpg"
-            alt="위브스냅이 촬영한 KT컨벤션 본식 신랑 신부"
-            className="aspect-[3/4] w-full object-cover object-[50%_30%] lg:aspect-[4/5]"
-          />
-          <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-b from-transparent to-ink lg:hidden" />
-        </div>
+        <HeroSlider slides={HERO_SLIDES} className="aspect-[3/4] w-full lg:order-2 lg:aspect-[4/5]" />
         <div className="relative -mt-24 flex flex-col gap-4 px-5 lg:order-1 lg:mt-0 lg:px-0">
           <h1 className="text-[34px] font-semibold leading-[1.28] lg:text-[48px]">
             예식날의 표정을
