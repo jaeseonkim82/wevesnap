@@ -4,7 +4,7 @@ import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
-import { INSTAGRAM_URL, KAKAO_URL, PACKAGES, SITE_URL } from "@/lib/site";
+import { INSTAGRAM_URL, KAKAO_URL, PACKAGES, PHOTO_DAYS, SITE_URL } from "@/lib/site";
 
 const field = "flex flex-col gap-2 text-[15px] font-medium";
 const input =
@@ -185,7 +185,7 @@ export default function InquiryPage() {
             <ol className="list-decimal pl-5 text-[14px] leading-8 text-soft">
               <li>촬영 가능 여부와 총액 답장</li>
               <li>전자서명 계약, 계약금 10만원</li>
-              <li>예식 당일 잔금, 7일 안에 사진 원본 전달</li>
+              <li>예식 당일 잔금, {PHOTO_DAYS}일 안에 사진 원본 전달</li>
             </ol>
           </div>
         </section>

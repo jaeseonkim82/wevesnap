@@ -7,7 +7,7 @@ import { ADD_ONS, CANCEL_POLICY, PACKAGES, TERMS, VIDEO_CHAPTERS } from "@/lib/s
 export const metadata: Metadata = {
   title: "본식스냅 가격 · 촬영비용",
   description:
-    "위브스냅 본식스냅 55만원, 본식스냅+영상 95만원. 원본 전체·보정 40장, 4K 2캠 영상, 서브스냅·앨범 비용과 출장비·계약금·잔금·취소 규정까지 한 페이지에 정리했어요.",
+    "위브스냅 본식스냅 55만원, 본식스냅+영상 95만원. 원본 약 800장·보정 40장, 4K 2캠 영상, 서브스냅·앨범 비용과 출장비·계약금·잔금·취소 규정까지 한 페이지에 정리했어요.",
   alternates: { canonical: "/pricing" },
 };
 

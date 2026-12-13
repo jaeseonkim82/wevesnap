@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
-import { BLOG_URL, PACKAGES } from "@/lib/site";
+import { BLOG_URL, PACKAGES, PHOTO_DAYS } from "@/lib/site";
 import { getHalls, sized } from "@/lib/portfolio";
 
 export const revalidate = 600;
@@ -19,16 +19,16 @@ function tileClass(i: number, n: number) {
 const reviews = ["/images/reviews/review-01.jpg", "/images/reviews/review-02.jpg", "/images/reviews/review-03.jpg", "/images/reviews/review-04.jpg"];
 
 const packageNotes: Record<string, string> = {
-  snap: "원본 전체 + 보정 40장",
+  snap: "원본 약 800장 + 보정 40장",
   "snap-video": "4K 2캠, 챕터별 영상 4편",
   "snap-video-iphone": "아이폰 스냅 구성은 상담 때 안내",
 };
 
-const steps = ["예식일 · 예식장 남기기", "촬영 가능 여부와 총액 답장", "전자서명 계약, 계약금 10만원", "예식 후 7일 안에 사진 원본 전달"];
+const steps = ["예식일 · 예식장 남기기", "촬영 가능 여부와 총액 답장", "전자서명 계약, 계약금 10만원", `예식 후 ${PHOTO_DAYS}일 안에 사진 원본 전달`];
 
 const faqs = [
   ["홀 조명이 어두워도 괜찮을까요?", "예식장마다 조명과 동선이 달라서, 다녀온 홀은 그곳에서 찍은 사진을 그대로 보여드려요. 예식장별 사진에서 내 홀을 먼저 확인해 보세요."],
-  ["사진은 언제 받나요?", "사진 원본은 예식 후 7일 안에 보내드려요. 영상은 예식 후 90일 안에 전달해요."],
+  ["사진은 언제 받나요?", `사진 원본은 예식 후 ${PHOTO_DAYS}일 안에 구글 클라우드 링크로 보내드려요. 보정본은 고르신 뒤 90일 안에, 영상은 예식 후 90일 안에 전달해요.`],
   ["추가 비용이 있나요?", "가격표에 적힌 것 말고는 없어요. 성수기 추가금도 없고, 충청권까지는 출장비도 받지 않아요(기간 한정). 앨범, 서브스냅, 폐백·2부 예식 촬영은 원할 때만 더해요."],
   ["예약은 어떻게 하나요?", "예식일과 예식장을 남겨주시면 촬영 가능 여부와 총액을 알려드려요. 계약금 10만원을 입금하면 날짜가 확정되고 전자서명 계약서를 보내드려요. 잔금은 예식 당일에 받아요."],
   ["사진 데이터는 안전하게 보관되나요?", "촬영 원본은 외장하드, NAS, 클라우드에 나누어 보관해요."],
@@ -62,7 +62,7 @@ export default async function HomePage() {
           <Link href="/inquiry" className="btn mt-1 lg:max-w-sm">
             내 예식일 촬영 가능한지 보기
           </Link>
-          <p className="text-center text-[13px] text-muted lg:text-left">본식스냅 55만원부터 · 원본 예식 후 7일 안에 전달</p>
+          <p className="text-center text-[13px] text-muted lg:text-left">본식스냅 55만원부터 · 원본 예식 후 {PHOTO_DAYS}일 안에 전달</p>
         </div>
       </section>
 
