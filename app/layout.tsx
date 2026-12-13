@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   description:
     "2017년부터 본식을 찍어 온 위브스냅. 본식스냅 55만원, 본식스냅+영상 95만원. 예식장별 실제 촬영 사진과 가격을 확인하고 촬영 가능 날짜를 문의하세요.",
   alternates: { canonical: "/" },
+  verification: {
+    other: { "naver-site-verification": "ee26cbe0bf7b2be2a1e2bff7a336e1f3102099b9" },
+  },
   openGraph: {
     type: "website",
     locale: "ko_KR",
