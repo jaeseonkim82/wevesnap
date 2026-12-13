@@ -57,11 +57,11 @@ function syncPhotos() {
       seen[id] = true;
       var updated = file.getLastUpdated().getTime();
       var prev = state[id];
-      if (prev && prev.hall === hall && prev.updated === updated) continue;
+      var publicId = buildPublicId(file);
+      if (prev && prev.hall === hall && prev.updated === updated && prev.publicId === publicId) continue;
 
       if (Date.now() - started > TIME_LIMIT_MS) { skipped++; continue; }
       try {
-        var publicId = buildPublicId(file);
         if (prev && prev.publicId !== publicId) destroy(cfg, prev.publicId);
         upload(cfg, file, publicId, hall);
         state[id] = { publicId: publicId, hall: hall, updated: updated };
@@ -87,10 +87,15 @@ function syncPhotos() {
   console.log('올림 ' + uploaded + ', 지움 ' + removed + ', 다음 실행으로 미룸 ' + skipped);
 }
 
-/** 파일 이름 순으로 정렬되도록(00_ 대표 사진이 맨 앞) 이름 + 파일 id 일부로 만든다. */
+/**
+ * 대표 사진(파일 이름이 00_ 으로 시작)은 0_, 나머지는 1_ 로 시작하게 만들어 이름순 정렬에서 대표가 맨 앞에 오게 한다.
+ * 한글은 주소에서 깨질 수 있어 영문·숫자만 남기고, 겹치지 않게 파일 id 일부를 붙인다.
+ */
 function buildPublicId(file) {
-  var base = file.getName().replace(/\.[^.]+$/, '').replace(/[^0-9A-Za-z가-힣_-]+/g, '-');
-  return 'wevesnap/drive/' + base + '_' + file.getId().slice(0, 8);
+  var name = file.getName().replace(/\.[^.]+$/, '');
+  var order = /^00_/.test(name) ? '0' : '1';
+  var base = name.replace(/^00_/, '').replace(/[^0-9A-Za-z_-]+/g, '-').replace(/^-+|-+$/g, '') || 'photo';
+  return 'wevesnap/drive/' + order + '_' + base + '_' + file.getId().slice(0, 8);
 }
 
 /** 드라이브 썸네일 주소로 2000px 이하 JPEG를 받는다(원본 20MB를 그대로 올리지 않기 위해). */
