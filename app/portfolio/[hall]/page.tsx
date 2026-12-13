@@ -38,7 +38,7 @@ export default async function HallPage({ params }: Props) {
         {cover && <img src={sized(cover.src, 1200)} alt={`${name} 본식스냅 대표 사진`} className="aspect-[4/5] w-full object-cover lg:rounded-[3px]" />}
         <div className="flex flex-col gap-3 px-5 pt-6 lg:px-0 lg:pb-4">
           <p className="text-[14px] font-medium text-gold">예식장별 사진</p>
-          <h1 className="font-serif text-[38px] font-semibold leading-tight lg:text-[48px]">{name}</h1>
+          <h1 className="text-[38px] font-semibold leading-tight lg:text-[48px]">{name}</h1>
           <p className="text-[15px] leading-7 text-soft">
             {name}에서 실제로 찍은 신랑 신부 사진만 모았어요. 같은 홀, 같은 조명에서 어떻게 나오는지 보세요.
           </p>
@@ -63,7 +63,7 @@ export default async function HallPage({ params }: Props) {
 
       {others.length > 0 && (
         <section className="mx-auto max-w-6xl pt-14 lg:px-10">
-          <h2 className="px-5 font-serif text-[22px] font-semibold lg:px-0">다른 예식장</h2>
+          <h2 className="px-5 text-[22px] font-semibold lg:px-0">다른 예식장</h2>
           <div className="mt-4 flex gap-2.5 overflow-x-auto px-5 pb-2 lg:px-0">
             {others.map((h) => (
               <Link key={h.hall} href={`/portfolio/${encodeURIComponent(h.hall)}`} className="flex w-[130px] flex-none flex-col gap-1.5 text-[14px] lg:w-[170px]">

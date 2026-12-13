@@ -51,7 +51,7 @@ export default async function HomePage() {
           <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-b from-transparent to-ink lg:hidden" />
         </div>
         <div className="relative -mt-24 flex flex-col gap-4 px-5 lg:order-1 lg:mt-0 lg:px-0">
-          <h1 className="font-serif text-[34px] font-semibold leading-[1.28] lg:text-[48px]">
+          <h1 className="text-[34px] font-semibold leading-[1.28] lg:text-[48px]">
             예식날의 표정을
             <br />
             그대로 남겨요
@@ -69,7 +69,7 @@ export default async function HomePage() {
       <section className="mx-auto max-w-6xl px-5 pt-14 lg:px-10 lg:pt-24">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex flex-col gap-3">
-            <h2 className="font-serif text-[24px] font-semibold lg:text-[32px]">예식장별로 보기</h2>
+            <h2 className="text-[24px] font-semibold lg:text-[32px]">예식장별로 보기</h2>
             <p className="text-[14px] leading-7 text-muted lg:text-[15px]">다녀온 예식장 이름을 누르면 그곳에서 찍은 사진만 모아 보여드려요.</p>
           </div>
           <Link href="/portfolio" className="hidden text-[14px] text-soft underline underline-offset-4 lg:block">
@@ -106,7 +106,7 @@ export default async function HomePage() {
 
       <section className="mx-auto grid max-w-6xl gap-14 px-5 pt-14 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:pt-24">
         <div className="flex flex-col gap-4">
-          <h2 className="font-serif text-[24px] font-semibold lg:text-[32px]">가격은 이게 전부예요</h2>
+          <h2 className="text-[24px] font-semibold lg:text-[32px]">가격은 이게 전부예요</h2>
           <div>
             {PACKAGES.map((p, i) => (
               <div key={p.id} className="flex items-baseline justify-between border-b border-line py-4">
@@ -114,7 +114,7 @@ export default async function HomePage() {
                   {p.name}
                   <small className="mt-1 block text-[13px] text-muted">{packageNotes[p.id]}</small>
                 </div>
-                <b className={`font-serif text-[26px] font-semibold ${i === 1 ? "text-gold" : ""}`}>{p.price}만</b>
+                <b className={`text-[26px] font-semibold ${i === 1 ? "text-gold" : ""}`}>{p.price}만</b>
               </div>
             ))}
           </div>
@@ -128,16 +128,16 @@ export default async function HomePage() {
 
         <div className="flex flex-col gap-4">
           <img src="/images/home/photographer.jpg" alt="위브스냅이 촬영한 CJ인재원 본식" loading="lazy" className="aspect-[3/2] w-full rounded-[3px] object-cover" />
-          <h2 className="font-serif text-[24px] font-semibold lg:text-[32px]">찍는 사람, 김재선</h2>
+          <h2 className="text-[24px] font-semibold lg:text-[32px]">대표촬영</h2>
           <p className="text-[15px] leading-7 text-muted">
-            상담부터 촬영, 보정까지 직접 해요. 신부대기실부터 원판까지 하루의 흐름을 놓치지 않는 게 제 일이에요.
+            대표 작가 김재선이 상담부터 촬영, 보정까지 직접 해요. 신부대기실부터 원판까지 하루의 흐름을 놓치지 않는 게 제 일이에요.
           </p>
         </div>
       </section>
 
       <section className="mx-auto grid max-w-6xl gap-14 px-5 pt-14 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:pt-24">
         <div className="flex flex-col gap-4">
-          <h2 className="font-serif text-[24px] font-semibold lg:text-[32px]">예약은 네 단계</h2>
+          <h2 className="text-[24px] font-semibold lg:text-[32px]">예약단계</h2>
           <ol className="list-decimal pl-5 text-[15px] leading-9 text-soft">
             {steps.map((s) => (
               <li key={s}>{s}</li>
@@ -145,7 +145,7 @@ export default async function HomePage() {
           </ol>
         </div>
         <div className="flex flex-col gap-2">
-          <h2 className="mb-2 font-serif text-[24px] font-semibold lg:text-[32px]">자주 묻는 것</h2>
+          <h2 className="mb-2 text-[24px] font-semibold lg:text-[32px]">자주 묻는 것</h2>
           {faqs.map(([q, a]) => (
             <details key={q} className="group border-b border-line py-3">
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-[15px]">
@@ -159,7 +159,7 @@ export default async function HomePage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pt-14 lg:px-10 lg:pt-24">
-        <h2 className="font-serif text-[24px] font-semibold lg:text-[32px]">받은 후기</h2>
+        <h2 className="text-[24px] font-semibold lg:text-[32px]">받은 후기</h2>
         <p className="mt-3 text-[14px] leading-7 text-muted">고객님이 보내주신 카톡을 그대로 올려요. 이름은 가렸어요.</p>
         <div className="mt-5 grid grid-cols-2 gap-2 lg:grid-cols-4">
           {reviews.map((src, i) => (

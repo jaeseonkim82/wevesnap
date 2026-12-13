@@ -24,7 +24,7 @@ function longDate(iso: string) {
 }
 
 const statusColor = { 포함: "text-ok", 별도: "text-gold", 없음: "text-ok" } as const;
-const h2 = "font-serif text-[21px] font-semibold";
+const h2 = "text-[21px] font-semibold";
 
 function Rows({ rows }: { rows: typeof QUOTE_SNAP }) {
   return (
@@ -105,13 +105,13 @@ export default async function QuotePage({ searchParams }: Props) {
         <p className="text-[14px] font-medium text-gold">위브스냅 표준 견적서</p>
         {!date || !hall ? (
           <>
-            <h1 className="mt-2 font-serif text-[32px] font-semibold leading-tight">내 예식 견적서 만들기</h1>
+            <h1 className="mt-2 text-[32px] font-semibold leading-tight">내 예식 견적서 만들기</h1>
             <p className="mb-8 mt-3 text-[15px] leading-7 text-soft">예식일과 예식장, 구성을 고르면 항목별로 포함·별도를 나눈 견적서가 바로 나와요.</p>
             <Builder />
           </>
         ) : (
           <>
-            <h1 className="mt-2 font-serif text-[32px] font-semibold leading-[1.25] lg:text-[40px]">
+            <h1 className="mt-2 text-[32px] font-semibold leading-[1.25] lg:text-[40px]">
               {longDate(date)}
               <br />
               {hall}
@@ -121,7 +121,7 @@ export default async function QuotePage({ searchParams }: Props) {
             <section className="-mx-5 mt-6 grid grid-cols-2 gap-3 bg-card px-5 py-6 sm:mx-0 sm:rounded-[3px]">
               <div>
                 <span className="text-[13px] text-soft">기본 견적</span>
-                <b className="block font-serif text-[34px] font-semibold">
+                <b className="block text-[34px] font-semibold">
                   {pkg.price}
                   <small className="text-[16px]">만원</small>
                 </b>
@@ -129,7 +129,7 @@ export default async function QuotePage({ searchParams }: Props) {
               </div>
               <div>
                 <span className="text-[13px] text-soft">예상 최종가</span>
-                <b className="block font-serif text-[34px] font-semibold text-gold">
+                <b className="block text-[34px] font-semibold text-gold">
                   {total}
                   <small className="text-[16px]">만원</small>
                 </b>
