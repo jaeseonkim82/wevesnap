@@ -1,125 +1,117 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/common/Header";
-import { ADD_ONS, PACKAGES, TERMS, VIDEO_CHAPTERS } from "@/lib/site";
+import Footer from "@/components/common/Footer";
+import { ADD_ONS, CANCEL_POLICY, PACKAGES, TERMS, VIDEO_CHAPTERS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "본식스냅 가격 · 촬영비용",
   description:
-    "위브스냅 본식스냅 55만원, 본식스냅+영상 95만원. 원본 전체·보정 40장, 4K 2캠 영상, 서브스냅·앨범 비용과 출장비·계약금까지 한 페이지에 정리했어요.",
+    "위브스냅 본식스냅 55만원, 본식스냅+영상 95만원. 원본 전체·보정 40장, 4K 2캠 영상, 서브스냅·앨범 비용과 출장비·계약금·잔금·취소 규정까지 한 페이지에 정리했어요.",
   alternates: { canonical: "/pricing" },
 };
 
-const card =
-  "rounded-[1.5rem] border border-[#e3d8cc] bg-white p-5 shadow-[0_18px_40px_rgba(0,0,0,0.04)] sm:rounded-[2rem] sm:p-8";
+// 챕터 길이 막대 (가장 긴 본식 20분 기준)
+const chapterWidth = [15, 75, 100, 75];
+const h2 = "font-serif text-[22px] font-semibold lg:text-[28px]";
+const row = "flex justify-between gap-4 border-b border-line py-3.5 text-[14px] lg:text-[15px]";
 
 export default function PricingPage() {
   return (
-    <main className="min-h-screen bg-[#f6f2ec] text-[#1d1815]">
+    <main className="min-h-screen">
       <Header />
-
-      <section className="bg-[#1d1815] px-5 pb-14 pt-32 text-white sm:px-10 sm:pb-16 lg:px-16">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-white/55 sm:text-sm sm:tracking-[0.32em]">Pricing</p>
-          <h1 className="mt-5 break-keep text-[34px] font-semibold leading-tight tracking-[-0.05em] sm:text-5xl">
-            위브스냅 촬영비용 안내
-          </h1>
-          <p className="mt-5 max-w-2xl break-keep text-[14px] leading-7 text-white/72 sm:mt-6 sm:text-base sm:leading-8">
-            세 가지 구성 중에 고르시고, 필요한 것만 더하세요. 상담 때 안내드리는 가격도 이 페이지와 같아요.
-          </p>
-        </div>
+      <section className="mx-auto max-w-6xl px-5 pt-6 lg:px-10 lg:pt-12">
+        <h1 className="font-serif text-[34px] font-semibold leading-tight lg:text-[44px]">
+          가격은
+          <br className="lg:hidden" /> 이게 전부예요
+        </h1>
+        <p className="mt-3 max-w-xl text-[15px] leading-7 text-soft">
+          여기 적힌 것 말고 추가 비용은 없어요. 앨범과 서브스냅은 원할 때만 더해요. 상담 때 안내드리는 가격도 이 페이지와 같아요.
+        </p>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-10 sm:px-10 sm:py-14 lg:px-16">
-        <div className="grid gap-5 lg:grid-cols-3">
-          {PACKAGES.map((pkg) => (
-            <div key={pkg.id} className={card}>
-              <h2 className="text-[22px] font-semibold tracking-[-0.03em] sm:text-2xl">{pkg.name}</h2>
-              <p className="mt-4 whitespace-nowrap">
-                <span className="text-[40px] font-semibold leading-none sm:text-5xl">{pkg.price}</span>
-                <span className="ml-1 text-[20px] font-semibold sm:text-2xl">만원</span>
-              </p>
-              <ul className="mt-6 space-y-2 text-[14px] leading-7 text-[#5f554d] sm:text-base">
-                {pkg.items.map((item) => (
-                  <li key={item}>• {item}</li>
+      <section className="mt-8 bg-card">
+        <div className="mx-auto grid max-w-6xl px-5 py-4 lg:grid-cols-3 lg:gap-6 lg:px-10 lg:py-10">
+          {PACKAGES.map((p, i) => (
+            <div key={p.id} className={`flex flex-col gap-2 border-line py-5 ${i ? "border-t lg:border-t-0" : ""} ${i === 1 ? "-mx-3 rounded-[3px] bg-[#2a241e] px-3 lg:mx-0 lg:px-6" : "lg:px-6"}`}>
+              <span className={`text-[15px] font-medium ${i === 1 ? "text-gold" : ""}`}>{p.name}</span>
+              <b className="font-serif text-[44px] font-semibold leading-none">
+                {p.price}
+                <small className="ml-0.5 text-[18px]">만원</small>
+              </b>
+              <ul className="text-[14px] leading-7 text-soft">
+                {p.items.map((it) => (
+                  <li key={it}>{it}</li>
                 ))}
               </ul>
             </div>
           ))}
         </div>
+      </section>
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-2">
-          <div className={card}>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#9b846d] sm:text-sm">Video</p>
-            <h2 className="mt-3 text-[22px] font-semibold sm:text-2xl">영상 구성 · 4K 2캠 기본</h2>
-            <p className="mt-3 break-keep text-[14px] leading-7 text-[#6b625b]">챕터별로 나눠서 전달해 드려요.</p>
-            <table className="mt-5 w-full text-[14px] sm:text-base">
-              <tbody>
-                {VIDEO_CHAPTERS.map(([name, length], i) => (
-                  <tr key={name} className="border-b border-[#eee5db] last:border-0">
-                    <td className="py-3">
-                      {i + 1}. {name}
-                    </td>
-                    <td className="py-3 text-right text-[#6b625b]">{length}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 pt-12 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:pt-16">
+        <section className="flex flex-col gap-4">
+          <h2 className={h2}>영상은 이렇게 나눠 드려요</h2>
+          {VIDEO_CHAPTERS.map(([name, len], i) => (
+            <div key={name} className="flex flex-col gap-1.5">
+              <div className="flex justify-between text-[14px]">
+                <span>{name}</span>
+                <span className="text-soft">{len}</span>
+              </div>
+              <div className="h-1.5 bg-line">
+                <div className="h-1.5 bg-gold" style={{ width: `${chapterWidth[i]}%` }} />
+              </div>
+            </div>
+          ))}
+          <p className="text-[13px] text-muted">4K 2캠으로 찍고, 예식 후 90일 안에 보내드려요.</p>
+        </section>
+
+        <section className="flex flex-col gap-2">
+          <h2 className={h2}>원할 때만 더하기</h2>
+          <div>
+            {ADD_ONS.map(([name, sub, price]) => (
+              <div key={name} className={row}>
+                <span>
+                  {name}
+                  <small className="block text-[13px] text-dim">{sub}</small>
+                </span>
+                <span className="whitespace-nowrap">{price}</span>
+              </div>
+            ))}
+            <div className={row}>
+              <span>폐백 · 2부 예식 촬영</span>
+              <span className="whitespace-nowrap text-soft">상담 때 안내</span>
+            </div>
           </div>
+        </section>
 
-          <div className={card}>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#9b846d] sm:text-sm">Add On</p>
-            <h2 className="mt-3 text-[22px] font-semibold sm:text-2xl">따로 고르는 것</h2>
-            <table className="mt-5 w-full text-[14px] sm:text-base">
-              <tbody>
-                {ADD_ONS.map(([name, desc, price]) => (
-                  <tr key={name} className="border-b border-[#eee5db] last:border-0">
-                    <td className="py-3">
-                      {name}
-                      <span className="block text-[13px] text-[#9b846d]">{desc}</span>
-                    </td>
-                    <td className="whitespace-nowrap py-3 text-right font-semibold">{price}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div className={`${card} mt-6`}>
-          <p className="text-[11px] uppercase tracking-[0.22em] text-[#9b846d] sm:text-sm">Notice</p>
-          <h2 className="mt-3 text-[22px] font-semibold sm:text-2xl">계약 전에 알아두실 것</h2>
-          <dl className="mt-5 grid gap-x-8 sm:grid-cols-2">
-            {TERMS.map(([term, value]) => (
-              <div key={term} className="flex justify-between gap-4 border-b border-[#eee5db] py-3 text-[14px] sm:text-base">
-                <dt className="text-[#6b625b]">{term}</dt>
-                <dd className="text-right font-medium">{value}</dd>
+        <section className="flex flex-col gap-2">
+          <h2 className={h2}>조건</h2>
+          <dl>
+            {TERMS.map(([k, v]) => (
+              <div key={k} className={row}>
+                <dt className="flex-none">{k}</dt>
+                <dd className="text-right text-soft">{v}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-5 break-keep text-[13px] leading-7 text-[#6b625b] sm:text-base">
-            위에 적힌 것 말고 추가 비용은 없어요. 촬영 지역 밖 예식은 출장비를 상담 때 먼저 알려드리고, 예식장을 알려주시면 총액을 바로 계산해 드려요.
-          </p>
-        </div>
+        </section>
 
-        <div className="mt-6 rounded-[1.5rem] bg-[#1d1815] p-6 text-white sm:rounded-[2rem] sm:p-10">
-          <h2 className="break-keep text-[22px] font-semibold leading-tight sm:text-3xl">내 예식일, 촬영 가능한지 먼저 확인해 보세요</h2>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="/inquiry"
-              className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-[14px] font-semibold text-[#1d1815] sm:py-4"
-            >
-              촬영 가능 날짜 확인
-            </Link>
-            <Link
-              href="/portfolio"
-              className="inline-flex items-center justify-center rounded-full border border-white/20 px-7 py-3.5 text-[14px] font-semibold text-white sm:py-4"
-            >
-              포트폴리오 먼저 보기
-            </Link>
-          </div>
-        </div>
-      </section>
+        <section className="flex flex-col gap-3">
+          <h2 className={h2}>취소할 때</h2>
+          <ul className="flex flex-col gap-2 text-[14px] leading-7 text-soft">
+            {CANCEL_POLICY.map((c) => (
+              <li key={c} className="border-l-2 border-gold pl-3">
+                {c}
+              </li>
+            ))}
+          </ul>
+          <Link href="/quote" className="btn-line mt-4">
+            내 예식 견적서 만들어 보기
+          </Link>
+        </section>
+      </div>
+      <Footer />
     </main>
   );
 }

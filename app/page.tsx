@@ -1,388 +1,177 @@
-"use client";
-
-import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import Header from "@/components/common/Header";
+import Footer from "@/components/common/Footer";
+import { BLOG_URL, PACKAGES } from "@/lib/site";
+import { getHalls, sized } from "@/lib/portfolio";
 
-const reviewItems = [
-  {
-    id: 1,
-    label: "빠른 전달",
-    title: "결과가 빠르게 나와서 더 만족스러웠어요",
-    summary: "사진도 자연스럽고 예쁘게 잘 담겨 더 만족스러웠다는 후기.",
-    image: "/images/reviews/review-01.jpg",
-  },
-  {
-    id: 2,
-    label: "사진 퀄리티",
-    title: "원본도 너무 마음에 들고 사진이 정말 예뻐요",
-    summary: "원본부터 만족도가 높았고 색감과 분위기가 기대 이상이었다는 후기.",
-    image: "/images/reviews/review-02.jpg",
-  },
-  {
-    id: 3,
-    label: "진행 안정감",
-    title: "당일 진행이 꼼꼼해서 더 믿음이 갔어요",
-    summary: "촬영 내내 안정감이 있었고 믿고 맡길 수 있었다는 후기.",
-    image: "/images/reviews/review-03.jpg",
-  },
-  {
-    id: 4,
-    label: "소통 만족",
-    title: "작가님이 친절하고 소통도 편했어요",
-    summary: "필요한 부분을 편하게 이야기할 수 있어서 좋았다는 후기.",
-    image: "/images/reviews/review-04.jpg",
-  },
-];
+export const revalidate = 600;
 
-type HallItem = {
-  hall: string;
-  category: string;
-  coverImage: string;
-  count: number;
+// 예식장 타일: 첫 칸은 크게, 마지막 줄은 남는 칸 없이 꽉 채운다 (12칸 격자).
+const LAST_ROW_LG: Record<number, string> = { 1: "lg:col-span-12 lg:aspect-[16/5]", 2: "lg:col-span-6 lg:aspect-[8/5]", 3: "lg:col-span-4 lg:aspect-[16/15]" };
+function tileClass(i: number, n: number) {
+  if (i === 0) return "col-span-12 aspect-[3/2] lg:col-span-6 lg:row-span-2 lg:aspect-auto";
+  const mobile = (n - 1) % 2 === 1 && i === n - 1 ? "col-span-12 aspect-[8/5]" : "col-span-6 aspect-[4/5]";
+  const k = n > 5 ? (n - 5) % 4 : 0;
+  const desktop = k && i >= n - k ? LAST_ROW_LG[k] : "lg:col-span-3 lg:aspect-[4/5]";
+  return `${mobile} ${desktop}`;
+}
+
+const reviews = ["/images/reviews/review-01.jpg", "/images/reviews/review-02.jpg", "/images/reviews/review-03.jpg", "/images/reviews/review-04.jpg"];
+
+const packageNotes: Record<string, string> = {
+  snap: "원본 전체 + 보정 40장",
+  "snap-video": "4K 2캠, 챕터별 영상 4편",
+  "snap-video-iphone": "아이폰 스냅 구성은 상담 때 안내",
 };
 
-const aboutItems = [
-  {
-    title: "감정을 기록합니다",
-    desc: "위브스냅은 장면을 크게 만들기보다, 그날의 공기와 표정이 자연스럽게 남는 순간을 더 중요하게 생각합니다.",
-  },
-  {
-    title: "자연스러운 순간",
-    desc: "가까이 있지만 부담스럽지 않게, 필요한 순간을 자연스럽게 담아드립니다.",
-  },
-  {
-    title: "오래 남는 사진을 만듭니다",
-    desc: "처음 봤을 때 예쁜 사진보다 시간이 지난 뒤 다시 꺼내보고 싶은 사진. 위브스냅이 남기고 싶은 결과물입니다.",
-  },
+const steps = ["예식일 · 예식장 남기기", "촬영 가능 여부와 총액 답장", "전자서명 계약, 계약금 10만원", "예식 후 7일 안에 사진 원본 전달"];
+
+const faqs = [
+  ["홀 조명이 어두워도 괜찮을까요?", "예식장마다 조명과 동선이 달라서, 다녀온 홀은 그곳에서 찍은 사진을 그대로 보여드려요. 예식장별 사진에서 내 홀을 먼저 확인해 보세요."],
+  ["사진은 언제 받나요?", "사진 원본은 예식 후 7일 안에 보내드려요. 영상은 예식 후 90일 안에 전달해요."],
+  ["추가 비용이 있나요?", "가격표에 적힌 것 말고는 없어요. 성수기 추가금도 없고, 충청권까지는 출장비도 받지 않아요(기간 한정). 앨범, 서브스냅, 폐백·2부 예식 촬영은 원할 때만 더해요."],
+  ["예약은 어떻게 하나요?", "예식일과 예식장을 남겨주시면 촬영 가능 여부와 총액을 알려드려요. 계약금 10만원을 입금하면 날짜가 확정되고 전자서명 계약서를 보내드려요. 잔금은 예식 당일에 받아요."],
+  ["사진 데이터는 안전하게 보관되나요?", "촬영 원본은 외장하드, NAS, 클라우드에 나누어 보관해요."],
 ];
 
-const faqItems = [
-  {
-    question: "Q. 촬영 결과가 원하는 느낌으로 나올지 걱정돼요",
-    answer:
-      "A. 위브스냅은 배경보다 인물의 표정과 감정에 집중합니다. 웨딩홀 환경이나 조명에 영향을 최대한 적게 받는 촬영 방식을 고수합니다.",
-  },
-  {
-    question: "Q. 웨딩홀마다 결과 차이가 많이 나지 않나요?",
-    answer:
-      "A. 조명, 층고, 동선에 따라 차이는 있지만 다양한 웨딩홀 경험을 기반으로 각 공간에 맞는 촬영 방식으로 대응합니다.",
-  },
-  {
-    question: "Q. 사진데이터는 안전하게 보관되나요?",
-    answer:
-      "A. 촬영원본은 외장하드, NAS, 클라우드 등 여러 장치에 나누어 보관하고 있습니다.",
-  },
-  {
-    question: "Q. 예약은 어떻게 진행되나요?",
-    answer:
-      "A. 예식일과 예식장을 남겨주시면 촬영 가능 여부와 총액을 알려드려요. 계약금 10만원 입금 후 날짜가 확정되고, 전자서명 계약서를 보내드립니다.",
-  },
-  {
-    question: "Q. 결과물은 언제 받을 수 있나요?",
-    answer:
-      "A. 최대 7일 이내 전달을 안내드리지만, 실질적으로 3일 이내 전달드리고 있습니다.",
-  },
-];
-
-function shuffleArray<T>(array: T[]) {
-  return [...array].sort(() => Math.random() - 0.5);
-}
-
-function encodeHall(hall: string) {
-  return encodeURIComponent(hall);
-}
-
-export default function HomePage() {
-  const [hallItems, setHallItems] = useState<HallItem[]>([]);
-  const [loadingPortfolio, setLoadingPortfolio] = useState(true);
-  const reviewScrollerRef = useRef<HTMLDivElement | null>(null);
-
-  const scrollReviews = (direction: "left" | "right") => {
-    reviewScrollerRef.current?.scrollBy({
-      left: direction === "left" ? -420 : 420,
-      behavior: "smooth",
-    });
-  };
-
-  useEffect(() => {
-    async function fetchHalls() {
-      try {
-        setLoadingPortfolio(true);
-        const response = await fetch(`${window.location.origin}/api/halls`, {
-          cache: "no-store",
-        });
-        const data = await response.json();
-        setHallItems(Array.isArray(data) ? data : []);
-      } catch (error) {
-        console.error(error);
-        setHallItems([]);
-      } finally {
-        setLoadingPortfolio(false);
-      }
-    }
-
-    fetchHalls();
-  }, []);
-
-  const randomHallCards = useMemo(() => {
-    return shuffleArray(hallItems).slice(0, 4);
-  }, [hallItems]);
+export default async function HomePage() {
+  const halls = await getHalls();
 
   return (
-    <main className="min-h-screen bg-[#f6f2ec] text-[#1d1815]">
-      <Header />
+    <main className="min-h-screen">
+      <Header overlay />
 
-      <section id="top" className="relative overflow-hidden bg-[#1d1815] pt-24 sm:pt-32">
-        <div className="mx-auto max-w-7xl px-5 pb-14 sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
-          <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
-            <div className="order-2 relative z-10 lg:order-1">
-              <div className="mb-6 flex items-center gap-4">
-                <div className="relative h-px flex-1 bg-white/20">
-                  <span className="absolute -top-3 left-0 bg-[#1d1815] pr-3 text-[9px] uppercase tracking-[0.24em] text-white/65">
-                    Premium Wedding Snapshot
-                  </span>
-                </div>
-              </div>
-
-              <h1 className="mt-5 break-keep text-[32px] font-semibold leading-[1.18] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
-                가장 중요한 하루를
-                <br />
-                오래 남을 감정으로 기록합니다
-              </h1>
-
-              <p className="mt-5 break-keep text-[14px] leading-7 text-white/75 sm:max-w-2xl sm:text-base sm:leading-8">
-                위브스냅은 본식스냅에 특화된 프리미엄 브랜드입니다.
-                단순히 예쁜 사진을 넘어, 안심하고 맡길 수 있는 촬영 경험을 함께 만듭니다.
-              </p>
-
-              <p className="mt-5 break-keep text-[14px] leading-7 text-white/75 sm:text-base">
-                본식스냅 55만원 · 본식스냅+영상 95만원.{" "}
-                <a href="/pricing" className="underline underline-offset-4">
-                  추가 비용까지 전부 보기
-                </a>
-              </p>
-
-              <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:items-start">
-                <a
-                  href="/inquiry"
-                  className="inline-flex w-full max-w-[280px] items-center justify-center rounded-full bg-white px-6 py-3.5 text-[14px] font-semibold text-[#1d1815] sm:w-auto"
-                >
-                  촬영 가능 날짜 확인
-                </a>
-                <a
-                  href="#portfolio"
-                  className="inline-flex w-full max-w-[280px] items-center justify-center rounded-full border border-white/35 bg-white/10 px-6 py-3.5 text-[14px] font-semibold text-white sm:w-auto"
-                >
-                  포트폴리오 보기
-                </a>
-              </div>
-            </div>
-
-            <div className="order-1 relative z-10 lg:order-2">
-              <div className="relative mx-auto aspect-[4/5] w-full max-w-[360px] overflow-hidden rounded-[1.5rem] border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.25)] sm:max-w-[520px] sm:rounded-[2rem]">
-                <img src="/images/hero-main.jpg" alt="위브스냅 메인 이미지" className="h-full w-full object-cover" />
-              </div>
-            </div>
-          </div>
+      <section className="mx-auto grid max-w-6xl lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-14 lg:px-10 lg:pt-24">
+        <div className="relative lg:order-2">
+          <img
+            src="/images/home/hero.jpg"
+            alt="위브스냅이 촬영한 KT컨벤션 본식 신랑 신부"
+            className="aspect-[3/4] w-full object-cover object-[50%_30%] lg:aspect-[4/5]"
+          />
+          <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-b from-transparent to-ink lg:hidden" />
+        </div>
+        <div className="relative -mt-24 flex flex-col gap-4 px-5 lg:order-1 lg:mt-0 lg:px-0">
+          <h1 className="font-serif text-[34px] font-semibold leading-[1.28] lg:text-[48px]">
+            예식날의 표정을
+            <br />
+            그대로 남겨요
+          </h1>
+          <p className="text-[15px] leading-7 text-soft lg:text-[17px]">
+            2017년부터 본식만 찍어 온 위브스냅. 서울·경기·충청 예식을 촬영해요.
+          </p>
+          <Link href="/inquiry" className="btn mt-1 lg:max-w-sm">
+            내 예식일 촬영 가능한지 보기
+          </Link>
+          <p className="text-center text-[13px] text-muted lg:text-left">본식스냅 55만원부터 · 원본 예식 후 7일 안에 전달</p>
         </div>
       </section>
 
-      <section id="about" className="mx-auto max-w-7xl px-5 py-16 sm:px-10 sm:py-24 lg:px-16">
-        <p className="text-[12px] uppercase tracking-[0.22em] text-[#9b846d]">
-          About Wevesnap
-        </p>
-        <h2 className="mt-4 break-keep text-[27px] font-semibold leading-tight tracking-[-0.04em] sm:text-4xl">
-          많은 선택지보다
-          <br />
-          더 신뢰할 수 있는 기준
-        </h2>
+      <section className="mx-auto max-w-6xl px-5 pt-14 lg:px-10 lg:pt-24">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-3">
+            <h2 className="font-serif text-[24px] font-semibold lg:text-[32px]">예식장별로 보기</h2>
+            <p className="text-[14px] leading-7 text-muted lg:text-[15px]">다녀온 예식장 이름을 누르면 그곳에서 찍은 사진만 모아 보여드려요.</p>
+          </div>
+          <Link href="/portfolio" className="hidden text-[14px] text-soft underline underline-offset-4 lg:block">
+            예식장 전체 보기
+          </Link>
+        </div>
+        {halls.length > 0 ? (
+          <div className="mt-5 grid grid-cols-12 gap-1.5 lg:gap-2">
+            {halls.map((h, i) => (
+              <Link
+                key={h.hall}
+                href={`/portfolio/${encodeURIComponent(h.hall)}`}
+                className={`group relative block overflow-hidden rounded-[3px] ${tileClass(i, halls.length)}`}
+              >
+                <img
+                  src={sized(h.cover, i === 0 ? 1200 : 600)}
+                  alt={`${h.label} 본식스냅`}
+                  loading={i < 3 ? "eager" : "lazy"}
+                  className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none ${i === 0 ? "lg:absolute lg:inset-0" : ""}`}
+                />
+                <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-black/70" />
+                <span className="absolute bottom-2.5 left-3 text-[13px] font-medium lg:text-[15px]">
+                  {h.label} <span className="text-paper/60">{h.count}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <Link href="/portfolio" className="btn-line mt-5">
+            예식장별 사진 보기
+          </Link>
+        )}
+      </section>
 
-        <div className="mt-8 border-t border-[#d8cbbd]">
-          {aboutItems.map((item) => (
-            <div
-              key={item.title}
-              className="grid gap-3 border-b border-[#d8cbbd] py-6 sm:grid-cols-[0.42fr_0.58fr] sm:gap-8 sm:py-8"
-            >
-              <h3 className="break-keep text-[20px] font-semibold leading-tight tracking-[-0.04em] sm:text-2xl">
-                {item.title}
-              </h3>
-              <p className="break-keep text-[14px] leading-7 text-[#5f554d] sm:text-[15px] sm:leading-8">
-                {item.desc}
-              </p>
-            </div>
+      <section className="mx-auto grid max-w-6xl gap-14 px-5 pt-14 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:pt-24">
+        <div className="flex flex-col gap-4">
+          <h2 className="font-serif text-[24px] font-semibold lg:text-[32px]">가격은 이게 전부예요</h2>
+          <div>
+            {PACKAGES.map((p, i) => (
+              <div key={p.id} className="flex items-baseline justify-between border-b border-line py-4">
+                <div className={i === 1 ? "text-gold" : ""}>
+                  {p.name}
+                  <small className="mt-1 block text-[13px] text-muted">{packageNotes[p.id]}</small>
+                </div>
+                <b className={`font-serif text-[26px] font-semibold ${i === 1 ? "text-gold" : ""}`}>{p.price}만</b>
+              </div>
+            ))}
+          </div>
+          <p className="text-[13px] leading-6 text-muted">
+            더하고 싶을 때만: 서브스냅 작가 +35만, 앨범 6만·15만. 성수기 추가금 없음, 충청권까지 출장비 무료(기간 한정).
+          </p>
+          <Link href="/pricing" className="btn-line">
+            구성 자세히 보기
+          </Link>
+        </div>
+
+        <div className="flex flex-col gap-4">
+          <img src="/images/home/photographer.jpg" alt="위브스냅이 촬영한 CJ인재원 본식" loading="lazy" className="aspect-[3/2] w-full rounded-[3px] object-cover" />
+          <h2 className="font-serif text-[24px] font-semibold lg:text-[32px]">찍는 사람, 김재선</h2>
+          <p className="text-[15px] leading-7 text-muted">
+            상담부터 촬영, 보정까지 직접 해요. 신부대기실부터 원판까지 하루의 흐름을 놓치지 않는 게 제 일이에요.
+          </p>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-14 px-5 pt-14 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:pt-24">
+        <div className="flex flex-col gap-4">
+          <h2 className="font-serif text-[24px] font-semibold lg:text-[32px]">예약은 네 단계</h2>
+          <ol className="list-decimal pl-5 text-[15px] leading-9 text-soft">
+            {steps.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ol>
+        </div>
+        <div className="flex flex-col gap-2">
+          <h2 className="mb-2 font-serif text-[24px] font-semibold lg:text-[32px]">자주 묻는 것</h2>
+          {faqs.map(([q, a]) => (
+            <details key={q} className="group border-b border-line py-3">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-[15px]">
+                {q}
+                <span className="text-muted transition-transform group-open:rotate-45 motion-reduce:transition-none">+</span>
+              </summary>
+              <p className="pb-2 text-[14px] leading-7 text-muted">{a}</p>
+            </details>
           ))}
         </div>
       </section>
 
-      <section id="portfolio" className="border-y border-[#eadfd3] bg-[#fcfaf7] py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-10 lg:px-16">
-          <p className="text-[12px] uppercase tracking-[0.22em] text-[#9b846d]">
-            Portfolio
-          </p>
-          <h2 className="mt-3 text-[28px] font-semibold tracking-[-0.04em] sm:text-4xl">
-            실제 촬영한 웨딩홀
-          </h2>
-
-          {loadingPortfolio && (
-            <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-              {[1, 2, 3, 4].map((item) => (
-                <div key={item} className="overflow-hidden rounded-[1.25rem] bg-white">
-                  <div className="h-[360px] animate-pulse bg-[#ece5dc] sm:h-[460px] xl:h-[500px]" />
-                </div>
-              ))}
-            </div>
-          )}
-
-          {!loadingPortfolio && randomHallCards.length > 0 && (
-            <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-              {randomHallCards.map((item) => (
-                <a
-                  key={item.hall}
-                  href={`/portfolio/${encodeHall(item.hall)}`}
-                  className="group overflow-hidden rounded-[1.25rem] bg-white shadow-[0_12px_30px_rgba(0,0,0,0.05)]"
-                >
-                  <img
-                    src={item.coverImage}
-                    alt={`${item.hall} 대표 이미지`}
-                    className="h-[360px] w-full object-cover transition duration-700 group-hover:scale-105 sm:h-[460px] xl:h-[500px]"
-                  />
-                  <div className="p-4">
-                    <p className="text-[11px] uppercase tracking-[0.22em] text-[#9b846d]">{item.category}</p>
-                    <h3 className="mt-2 truncate text-[18px] font-semibold">{item.hall}</h3>
-                    <p className="mt-2 text-[13px] text-[#5f554d]">총 {item.count}장의 실제 촬영 사진 보기</p>
-                  </div>
-                </a>
-              ))}
-            </div>
-          )}
-
-          {!loadingPortfolio && randomHallCards.length === 0 && (
-            <div className="mt-8 rounded-[1.25rem] bg-white p-6 text-center text-[14px] text-[#5f554d]">
-              포트폴리오 데이터를 불러오지 못했어요.
-            </div>
-          )}
-
-          <div className="mt-8 flex justify-center sm:justify-end">
-            <a href="/portfolio" className="inline-flex w-full items-center justify-center rounded-full border border-[#cdbdac] px-6 py-3 text-[14px] font-medium text-[#5f554d] sm:w-auto">
-              포트폴리오 더보기
-            </a>
-          </div>
+      <section className="mx-auto max-w-6xl px-5 pt-14 lg:px-10 lg:pt-24">
+        <h2 className="font-serif text-[24px] font-semibold lg:text-[32px]">받은 후기</h2>
+        <p className="mt-3 text-[14px] leading-7 text-muted">고객님이 보내주신 카톡을 그대로 올려요. 이름은 가렸어요.</p>
+        <div className="mt-5 grid grid-cols-2 gap-2 lg:grid-cols-4">
+          {reviews.map((src, i) => (
+            <img key={src} src={src} alt={`위브스냅 고객 카톡 후기 ${i + 1}`} loading="lazy" className="aspect-[9/14] w-full rounded-[3px] bg-card object-contain" />
+          ))}
         </div>
+        <a href={BLOG_URL} target="_blank" rel="noreferrer" className="mt-4 inline-block text-[14px] text-gold underline underline-offset-4">
+          네이버 블로그에서 후기 더 보기
+        </a>
       </section>
 
-      <section id="reviews" className="overflow-hidden bg-[#ece3d8] py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-10 lg:px-16">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <p className="text-[12px] uppercase tracking-[0.22em] text-[#9b846d]">Reviews</p>
-              <h2 className="mt-3 break-keep text-[27px] font-semibold leading-tight tracking-[-0.04em] sm:text-4xl">
-                후기가 가장 좋은
-                <br />
-                포트폴리오입니다
-              </h2>
-            </div>
-
-            <div className="hidden gap-2 md:flex">
-              <button
-                type="button"
-                onClick={() => scrollReviews("left")}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#cdbdac] text-[#6b625b]"
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollReviews("right")}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#cdbdac] text-[#6b625b]"
-              >
-                →
-              </button>
-            </div>
-          </div>
-
-          <div
-            ref={reviewScrollerRef}
-            className="mt-8 flex snap-x gap-4 overflow-x-auto scroll-smooth pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {reviewItems.map((item) => (
-              <article
-                key={item.id}
-                className="min-w-[86%] snap-center overflow-hidden rounded-[1.5rem] bg-white shadow-[0_14px_35px_rgba(0,0,0,0.08)] sm:min-w-[420px]"
-              >
-                <div className="bg-[#f7efe6] p-2">
-                  <img src={item.image} alt={item.title} className="max-h-[520px] w-full rounded-[1.1rem] object-contain" />
-                </div>
-                <div className="p-5">
-                  <p className="text-[11px] uppercase tracking-[0.22em] text-[#9b846d]">{item.label}</p>
-                  <h3 className="mt-2 break-keep text-[17px] font-semibold leading-7">{item.title}</h3>
-                  <p className="mt-2 break-keep text-[13px] leading-6 text-[#6b625b]">{item.summary}</p>
-                </div>
-              </article>
-            ))}
-
-            <article className="flex min-w-[86%] snap-center flex-col justify-between rounded-[1.5rem] bg-[#1d1815] p-6 text-white shadow-[0_14px_35px_rgba(0,0,0,0.08)] sm:min-w-[420px]">
-              <div>
-                <p className="text-[11px] uppercase tracking-[0.22em] text-white/40">Next Story</p>
-                <h3 className="mt-5 break-keep text-[24px] font-semibold leading-tight">
-                  다음 후기는
-                  <br />
-                  당신의 이야기가 될 수 있습니다.
-                </h3>
-              </div>
-              <a
-                href="/inquiry"
-                className="mt-10 rounded-full bg-white py-4 text-center text-[14px] font-semibold text-[#1d1815]"
-              >
-                문의하기
-              </a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="faq" className="bg-[#f6f2ec] py-14 sm:py-20">
-        <div className="mx-auto max-w-5xl px-5 sm:px-10 lg:px-16">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-[#9b846d]">FAQ</p>
-          <h2 className="mt-3 break-keep text-[24px] font-semibold leading-tight tracking-[-0.04em] sm:text-3xl">
-            문의 전에 많이 궁금해하는 부분
-          </h2>
-
-          <div className="mt-7 space-y-3">
-            {faqItems.map((item) => (
-              <details key={item.question} className="group rounded-[1.1rem] border border-[#e2d7cb] bg-white px-4 py-4">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-4">
-                  <span className="break-keep text-[14px] font-semibold leading-6">{item.question}</span>
-                  <span className="text-xl text-[#8f7d6d] group-open:rotate-45">+</span>
-                </summary>
-                <p className="mt-3 break-keep text-[12px] leading-6 text-[#5f554d]">{item.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" className="bg-[#1d1815] px-5 py-16 text-white sm:px-10 sm:py-20 lg:px-16">
-        <div className="mx-auto max-w-4xl text-center">
-          <h2 className="break-keep text-[25px] font-semibold leading-tight tracking-[-0.04em] sm:text-4xl">
-            결혼식은 하루지만
-            <br />
-            사진은 평생 남습니다
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-2xl break-keep text-[14px] leading-7 text-white/75">
-            예식 일정과 원하는 분위기를 남겨주시면 가장 자연스럽고 안정적인 방향으로 상담을 도와드려요.
-          </p>
-
-          <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-            <a href="/inquiry" className="inline-flex w-full items-center justify-center rounded-full bg-white px-7 py-3.5 text-[14px] font-semibold text-[#1d1815] sm:w-auto">
-              촬영 가능 날짜 확인
-            </a>
-            <a href="/portfolio" className="inline-flex w-full items-center justify-center rounded-full border border-white/30 px-7 py-3.5 text-[14px] font-semibold text-white sm:w-auto">
-              포트폴리오 더보기
-            </a>
-          </div>
-        </div>
-      </section>
+      <Footer />
     </main>
   );
 }

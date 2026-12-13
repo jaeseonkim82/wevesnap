@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Noto_Sans_KR, Noto_Serif_KR } from "next/font/google"; // 감성 폰트로 교체
+import { Noto_Sans_KR, Noto_Serif_KR } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 
-const sansKr = Noto_Sans_KR({ subsets: ["latin"], weight: ["300", "400", "500"] });
-const serifKr = Noto_Serif_KR({ subsets: ["latin"], weight: ["300", "400"], variable: "--font-serif" });
+const sansKr = Noto_Sans_KR({ subsets: ["latin"], weight: ["400", "500", "700"] });
+const serifKr = Noto_Serif_KR({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-serif-kr" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -33,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" className={`${sansKr.className} ${serifKr.variable} scroll-smooth`}>
-      <body className="bg-[#f6f2ec] text-[#1d1815] antialiased">
+      <body className="bg-ink text-paper antialiased">
         {children}
       </body>
     </html>
