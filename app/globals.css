@@ -1,8 +1,24 @@
 @import "tailwindcss";
 
+/* 위브스냅 다크 갤러리 (2026-12 리뉴얼) */
+@theme {
+  --color-ink: #0e0c0b;
+  --color-card: #1c1916;
+  --color-line: #2a2520;
+  --color-edge: #4a423a;
+  --color-paper: #f1ece4;
+  --color-soft: #cfc7ba;
+  --color-muted: #a89f93;
+  --color-dim: #8c8378;
+  --color-gold: #d8b98a;
+  --color-ok: #a9c79b;
+  --font-serif: var(--font-serif-kr), "Noto Serif KR", serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0e0c0b;
+  --foreground: #f1ece4;
+  color-scheme: dark;
 }
 
 html {
@@ -12,7 +28,6 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
 .hero-image {
   animation: slowZoom 18s ease-out forwards;
@@ -262,4 +277,29 @@ body {
 
 .animate-fadeDown {
   animation: fadeDown 0.3s ease-out;
+}
+/* 공통 버튼 */
+.btn {
+  display: block;
+  border-radius: 2px;
+  background: var(--color-gold);
+  padding: 17px 20px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #14110e;
+}
+.btn-line {
+  display: block;
+  border: 1px solid var(--color-edge);
+  border-radius: 2px;
+  padding: 15px 20px;
+  text-align: center;
+  font-size: 15px;
+}
+.btn:focus-visible,
+.btn-line:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
 }
